@@ -51,6 +51,7 @@ jobs:
           mv -f script ygopro/
           cd ygopro/
           sed -i 's/^[[:space:]]*architecture[[:space:]]*"x86_64"/-- &/' premake5.lua
+          sed -i 's/^[[:space:]]*defaultconfiguration[[:space:]]*"Release"/-- &/' premake5.lua
           echo 'linkoptions { "-static" }' >> gframe/premake5.lua
           premake5 gmake --build-lua --build-event --build-sqlite --build-lzma --build-zlib --server-zip-support
 
